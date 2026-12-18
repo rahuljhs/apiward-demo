@@ -1,0 +1,16 @@
+name: API contracts
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+  pull-requests: write # for the comment
+
+jobs:
+  apiward:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: rahuljhs/apiward/action@v0.2

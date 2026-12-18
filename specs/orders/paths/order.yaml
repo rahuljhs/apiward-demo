@@ -1,0 +1,17 @@
+get:
+  operationId: getOrder
+  tags: [orders]
+  summary: Get one order
+  parameters:
+    - name: orderId
+      in: path
+      required: true
+      description: The order's ID
+      schema: { type: string }
+  responses:
+    "200":
+      description: The order
+      content:
+        application/json:
+          schema: { $ref: ../schemas/order.yaml }
+    "404": { $ref: ../schemas/responses.yaml#/NotFound }

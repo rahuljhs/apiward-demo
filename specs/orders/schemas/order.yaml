@@ -1,0 +1,11 @@
+title: Order
+description: One customer order.
+type: object
+required: [id, status, total]
+properties:
+  id: { type: string }
+  status: { type: string, enum: [placed, paid, shipped, delivered] }
+  total: { type: number, description: In euros }
+  trackingUrl: { type: string, format: uri, description: Set once the order has shipped }
+examples:
+  - { id: ord_1, status: paid, total: 42.5 }

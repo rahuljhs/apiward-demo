@@ -1,0 +1,10 @@
+title: Problem
+description: What went wrong (RFC 9457).
+type: object
+required: [title, status]
+properties:
+  title: { type: string }
+  status: { type: integer }
+  detail: { type: string }
+examples:
+  - { title: Not found, status: 404 }

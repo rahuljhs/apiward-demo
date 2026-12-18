@@ -1,0 +1,24 @@
+"""The product catalog."""
+type Query {
+  """Products, optionally of one category."""
+  products(category: Category, first: Int = 20): [Product!]!
+  """One product, or null if there is none with this SKU."""
+  product(sku: ID!): Product
+}
+
+"""Something we sell."""
+type Product {
+  sku: ID!
+  name: String!
+  """In euros."""
+  price: Float!
+  category: Category!
+  inStock: Boolean!
+}
+
+"""What kind of product it is."""
+enum Category {
+  MUGS
+  POSTERS
+  SHIRTS
+}

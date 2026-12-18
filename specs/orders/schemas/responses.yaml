@@ -1,0 +1,10 @@
+BadRequest:
+  description: The request is not valid
+  content:
+    application/problem+json:
+      schema: { $ref: problem.yaml }
+NotFound:
+  description: There is no such order
+  content:
+    application/problem+json:
+      schema: { $ref: problem.yaml }

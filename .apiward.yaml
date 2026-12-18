@@ -1,0 +1,16 @@
+# yaml-language-server: $schema=https://cdn.jsdelivr.net/npm/apiward/schema/config-v1.json
+extends:
+  - apiward:recommended
+
+apis:
+  orders: { entry: specs/orders/openapi.yaml }
+  catalog: { format: graphql, files: ["graphql/*.graphql"] }
+
+rules:
+  # A house rule, written in YAML: no code needed
+  shop/kebab-case-paths:
+    message: Paths must be lower-case kebab-case
+    why: One naming style makes URLs predictable for everyone who uses our APIs.
+    severity: error
+    given: "$.paths[*]~"
+    then: { function: pattern, functionOptions: { match: "^(/([a-z0-9]+(-[a-z0-9]+)*|\\{[a-zA-Z]+\\}))+$" } }
