@@ -10,8 +10,8 @@ type Query {
 type Product {
   sku: ID!
   name: String!
-  """In euros."""
-  price: Float!
+  """In the currency asked for; null if it is not sold in that currency."""
+  price(currency: String!): Float
   category: Category!
   inStock: Boolean!
 }

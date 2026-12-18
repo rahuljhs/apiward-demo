@@ -25,7 +25,7 @@ get:
                 items: { $ref: ../schemas/order.yaml }
               nextCursor: { type: string, description: Missing on the last page }
             examples:
-              - items: [{ id: ord_1, status: paid, total: 42.5 }]
+              - items: [{ id: ord_1, status: paid, total: { amount: 42.5, currency: EUR } }]
     "400": { $ref: ../schemas/responses.yaml#/BadRequest }
 post:
   operationId: createOrder
@@ -37,13 +37,14 @@ post:
       application/json:
         schema:
           type: object
-          required: [sku, quantity]
+          required: [sku, quantity, currency]
           properties:
             sku: { type: string, description: The product to order }
             quantity: { type: integer, minimum: 1 }
+            currency: { type: string, description: ISO 4217 code }
             note: { type: string, maxLength: 500, description: For the courier }
           examples:
-            - { sku: mug-blue, quantity: 2 }
+            - { sku: mug-blue, quantity: 2, currency: EUR }
   responses:
     "201":
       description: The new order
