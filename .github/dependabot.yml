@@ -1,0 +1,11 @@
+# Moves the example to each new release of the Apiward Action, on main and on the branch of the example pull request
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: main
+    schedule: { interval: daily }
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: multi-currency
+    schedule: { interval: daily }
