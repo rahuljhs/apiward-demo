@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Orders API</title>
+    <style>
+      :root { color-scheme: light dark; }
+      body { margin: 0; }
+      apiward-docs { height: 100dvh; }
+    </style>
+    <!-- The demo follows every release. In your page, name a version, such as apiward@0.40 -->
+    <script type="module" src="https://cdn.jsdelivr.net/npm/apiward@0/docs/apiward-docs.js"></script>
+  </head>
+  <body>
+    <apiward-docs pages="guides/getting-started.md" theme-toggle></apiward-docs>
+    <script>
+      const docs = document.querySelector("apiward-docs");
+      docs.apis = [
+        { src: "specs/orders/openapi.yaml", name: "v2" },
+        { src: "specs/orders-v1/openapi.yaml", name: "v1" },
+      ];
+
+      // The address names what is open, so that people can share it
+      const names = ["api", "operation", "page"];
+      const open = () => {
+        const at = new URLSearchParams(location.hash.slice(1));
+        for (const name of names) docs[name] = at.get(name);
+      };
+      if (location.hash) open();
+      addEventListener("hashchange", open);
+      docs.addEventListener("apiward-operation", (e) => {
+        location.hash = new URLSearchParams(names.flatMap((name) => (e.detail[name] ? [[name, e.detail[name]]] : [])));
+      });
+    </script>
+  </body>
+</html>
