@@ -1,0 +1,17 @@
+get:
+  operationId: getExchangeRate
+  tags: [orders]
+  summary: Get the exchange rate used for an order
+  responses:
+    "200":
+      description: The rate, relative to the euro
+      content:
+        application/json:
+          schema:
+            type: object
+            required: [rate]
+            properties:
+              rate: { type: number }
+            examples:
+              - { rate: 1.08 }
+    "404": { $ref: ../schemas/responses.yaml#/NotFound }

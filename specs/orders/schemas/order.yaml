@@ -5,7 +5,12 @@ required: [id, status, total]
 properties:
   id: { type: string }
   status: { type: string, enum: [placed, paid, shipped, delivered] }
-  total: { type: number, description: In euros }
+  total:
+    type: object
+    required: [amount, currency]
+    properties:
+      amount: { type: number }
+      currency: { type: string, description: ISO 4217 code }
   trackingUrl: { type: string, format: uri, description: Set once the order has shipped }
 examples:
-  - { id: ord_1, status: paid, total: 42.5 }
+  - { id: ord_1, status: paid, total: { amount: 42.5, currency: EUR } }
