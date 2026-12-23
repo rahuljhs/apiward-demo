@@ -3,7 +3,8 @@ extends:
   - apiward:recommended
 
 apis:
-  orders: { entry: specs/orders/openapi.yaml }
+  orders: { entry: specs/orders/openapi.yaml, supersedes: orders-v1 }
+  orders-v1: { entry: specs/orders-v1/openapi.yaml, status: deprecated, sunset: "2027-06-30" }
   catalog: { format: graphql, files: ["graphql/*.graphql"] }
 
 rules:
